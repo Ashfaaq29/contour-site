@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Connecting TikTok…</title>
+<!--
+  Oddmatter Social: TikTok OAuth bounce.
+  TikTok rejects localhost redirect URIs, so the TikTok app's redirect URI points here (a public https page).
+  This page only forwards TikTok's ?code=&state= to the dashboard running on this same computer.
+  Nothing is stored or sent anywhere else; the code is useless without the app's client secret.
+  Host it at https://ashfaaq29.github.io/contour-site/tiktok-callback.html (repo Ashfaaq29/contour-site).
+-->
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f6f4ee;color:#1e2420}</style>
+</head>
+<body>
+<p>Connecting TikTok to your dashboard… <a id="go" href="https://localhost:3000/settings">Continue</a></p>
+<script>
+  var target = "https://localhost:3000/api/oauth/tiktok/callback" + location.search;
+  document.getElementById("go").href = target;
+  location.replace(target);
+</script>
+</body>
+</html>
